@@ -28,7 +28,7 @@ export function enhance(output) {
   const manifest = {};
   let remaining = 4 * 1024 * 1024;
   for (const file of [...output.keys()].sort()) {
-    if (!/\/index\.html$|^\/assets\/[\w-]+\.(?:webp|png|jpe?g|woff2)$/i.test(file) || file.endsWith('-demo.webp')) continue;
+    if (!/\/index\.html$|^\/assets\/[\w-]+\.(?:avif|webp|png|jpe?g|woff2)$/i.test(file) || file.endsWith('-demo.webp')) continue;
     const data = output.get(file), size = Buffer.byteLength(data);
     if (size > Math.min(remaining, 384 * 1024)) continue;
     manifest[file.replace(/index\.html$/, '')] = [size, createHash('sha256').update(data).digest('hex')];
@@ -42,7 +42,7 @@ function browser(worker) {
   const retried = new WeakSet();
   function retry(img) {
     if (!(img instanceof HTMLImageElement) || retried.has(img) || !img.complete || img.naturalWidth ||
-        img.closest('dialog') || img.nextElementSibling?.matches('.case-play') || !img.src) return;
+        (img.currentSrc && img.currentSrc !== img.src) || img.closest('dialog') || img.nextElementSibling?.matches('.case-play') || !img.src) return;
     const url = new URL(img.src);
     if (url.origin !== location.origin || !url.pathname.startsWith('/assets/') ||
         url.pathname.endsWith('-demo.webp') || url.search || img.srcset) return;
