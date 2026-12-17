@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, writeFile, appendFile, readFile, rename } from 'node:fs
 import { dirname } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import assert from 'node:assert/strict';
+import { enhance } from './fast.mjs';
 
 const primary = 'https://games.michaellilili.chatgpt.site';
 const mirror = 'https://michael-mindmelt.github.io';
@@ -78,6 +79,7 @@ await pool(assets, async path => {
   }
   output.set(file,bytes);
 });
+enhance(output);
 output.set('/robots.txt', 'User-agent: *\nAllow: /\n');
 const hash = createHash('sha256');
 for (const path of [...output.keys()].sort()) hash.update(path).update('\0').update(createHash('sha256').update(output.get(path)).digest());
