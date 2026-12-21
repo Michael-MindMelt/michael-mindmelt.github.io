@@ -1,10 +1,8 @@
-name: Sync public portfolio
+name: Publish domestic portfolio
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '17 */6 * * *'
 permissions: {}
 concurrency:
   group: public-portfolio
@@ -15,8 +13,6 @@ jobs:
     timeout-minutes: 8
     permissions:
       contents: read
-    outputs:
-      changed: ${{ steps.sync.outputs.changed }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -24,16 +20,14 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Validate and copy the published site
-        id: sync
+      - name: Build and validate local pages
         run: node sync.mjs
       - uses: actions/upload-pages-artifact@v4
-        if: steps.sync.outputs.changed == 'true'
         with:
           path: _site
   deploy:
     needs: build
-    if: needs.build.outputs.changed == 'true'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
