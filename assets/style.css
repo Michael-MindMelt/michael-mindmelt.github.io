@@ -676,6 +676,12 @@ html:lang(en) .project .game-publishing .more,.project .game-publishing .more{po
 .front .titles i{flex:none}
 .front .intro .hero-credit{max-width:28.5em;line-height:1.78;text-wrap:pretty}
 html:lang(zh) .front .intro .hero-credit{text-wrap:balance}
+.hero-credit .platform-line{display:block;text-wrap:balance;white-space:normal;color:inherit;font-weight:inherit}
+.hero-credit .platform-line>span{color:inherit;font-weight:inherit}
+.hero-credit .platform-line+.platform-line{margin-top:.42em}
+@media(max-width:420px){
+ html:lang(zh) .front .intro .hero-credit{font-size:clamp(.92rem,3.94vw,.98rem)}
+}
 .hero-name{font-weight:720;color:white;white-space:nowrap}
 .hero-name:hover,.v2-position a:hover{color:var(--accent)}
 .hero-feature:hover,.hero-name:hover,.v2-view:hover{text-decoration:underline;text-underline-offset:.25em}
