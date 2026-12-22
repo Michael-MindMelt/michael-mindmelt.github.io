@@ -674,13 +674,21 @@ html:lang(en) .project .game-publishing .more,.project .game-publishing .more{po
 .front .intro h1{margin-top:0;margin-bottom:20px}
 .front .intro .titles{font-size:clamp(1rem,1.5vw,1.48rem);gap:.72em;letter-spacing:0;line-height:1.5}
 .front .titles i{flex:none}
-.front .intro .hero-credit{max-width:28.5em;line-height:1.78;text-wrap:pretty}
-html:lang(zh) .front .intro .hero-credit{text-wrap:balance}
-.hero-credit .platform-line{display:block;text-wrap:balance;white-space:normal;color:inherit;font-weight:inherit}
-.hero-credit .platform-line>span{color:inherit;font-weight:inherit}
-.hero-credit .platform-line+.platform-line{margin-top:.42em}
-@media(max-width:420px){
- html:lang(zh) .front .intro .hero-credit{font-size:clamp(.92rem,3.94vw,.98rem)}
+.front .intro .hero-credit{max-width:28.5em;line-height:1.8;container-type:inline-size}
+.hero-credit p,.hero-credit dl,.hero-credit dd{margin:0}
+.hero-credit dl{display:grid;grid-template-columns:max-content auto;gap:.12em .65em;text-align:left;width:fit-content;max-width:100%;margin-top:.25em}
+.hero-credit .platform-line{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline}
+.hero-credit dt{font-size:.92em;white-space:nowrap}
+.hero-credit dd{white-space:nowrap;color:inherit}
+@container(max-width:380px){
+ .hero-credit dl{font-size:clamp(.875rem,4.1cqw,1rem);column-gap:.75em}
+}
+@container(max-width:315px){
+ .hero-credit dl{display:block;width:100%;text-align:inherit;font-size:inherit}
+ .hero-credit .platform-line{display:block;margin-top:.32em}
+}
+@media(max-width:700px){
+ .hero-credit dl{margin-inline:auto}
 }
 .hero-name{font-weight:720;color:white;white-space:nowrap}
 .hero-name:hover,.v2-position a:hover{color:var(--accent)}
