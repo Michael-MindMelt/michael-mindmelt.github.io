@@ -698,6 +698,12 @@ html:lang(en) .project .game-publishing .more,.project .game-publishing .more{po
 .front .intro .btn{padding-inline:clamp(15px,1.5vw,25px);letter-spacing:0;gap:10px}
 .front .games{padding-bottom:clamp(52px,5.5vw,84px)}
 .v2-card{display:flex;flex-direction:column;min-width:0;align-items:stretch}
+@media(min-width:701px){
+ @supports(grid-template-rows:subgrid){
+  .v2-card{display:grid;grid-row:span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+  .v2-card .v2-view{justify-self:start}
+ }
+}
 .front #court-results{margin:0}
 .v2-card .project{color:var(--text);border-radius:14px}
 .v2-card .project:hover h3{color:var(--accent)}
